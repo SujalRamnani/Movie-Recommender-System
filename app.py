@@ -29,7 +29,10 @@ def fetch_poster(movie_name):
 
     data = requests.get(url).json()
 
-    if data.get("Response") == "True":
+    if (
+        data.get("Response") == "True"
+        and data.get("Poster") != "N/A"
+    ):
         return data.get("Poster")
 
     return "https://via.placeholder.com/300x450?text=No+Poster"
@@ -172,7 +175,15 @@ if details.get("Response") == "True":
     col1, col2 = st.columns([1, 2])
 
     with col1:
-        st.image(details["Poster"], width=300)
+        poster_url = details.get("Poster")
+
+        if poster_url and poster_url != "N/A":
+            st.image(poster_url, width=300)
+        else:
+            st.image(
+                "https://via.placeholder.com/300x450?text=No+Poster",
+                width=300
+            )
 
     with col2:
 
@@ -228,10 +239,16 @@ if st.button("Recommend"):
 
         with cols[i]:
 
-            st.image(
-                posters[i],
-                use_container_width=True
-            )
+            if posters[i] and posters[i] != "N/A":
+                st.image(
+                    posters[i],
+                    use_container_width=True
+                )
+            else:
+                st.image(
+                    "https://via.placeholder.com/300x450?text=No+Poster",
+                    use_container_width=True
+                )
 
             st.markdown(
                 f"""
